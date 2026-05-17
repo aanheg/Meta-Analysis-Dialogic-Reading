@@ -1,0 +1,17 @@
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Data files (not tracked - see data/README.md)
+data/*.csv
+data/*.xlsx
+data/*.xls
+
+# Rendered outputs (optional - keep pdf, exclude large files)
+# *.pdf
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,317 @@
+es_id,study_id,author,measure,age,ses,experimenter,duration,dialogic_reading,follow_up,n,yi,vi
+1,1,Chacko et al 2017,Miscellaneous,Preschool,Low,Parent,8,Y,N,126,0.328735057,0.166826061
+2,1,Chacko et al 2017,Miscellaneous,Preschool,Low,Parent,8,Y,N,126,0.387257612,0.16814806
+3,2,Coyne et al 2004,Receptive vocabulary,NA,Unknown,Teacher,30,N,N,64,1.056347884,0.089080528
+4,2,Coyne et al 2004,Receptive vocabulary,NA,Unknown,Teacher,30,N,N,64,0.319298048,0.090992369
+5,3,Purpura et al 2017,Receptive vocabulary,Preschool,Low,Researcher,8,Y,N,39,0.386632753,0.424085889
+6,3,Purpura et al 2017,Expressive vocabulary,Preschool,Low,Researcher,8,Y,N,39,-0.034347039,0.363004185
+7,4,Vaknin-Nusbau & Nevo 2017,Receptive vocabulary,Preschool,Middle or high,Teacher,8,N,N,30,1.274470334,1.485723197
+8,4,Vaknin-Nusbau & Nevo 2017,Miscellaneous,Preschool,Middle or high,Teacher,8,N,N,30,0.558995461,0.448058427
+9,4,Vaknin-Nusbau & Nevo 2017,Print concepts,Preschool,Middle or high,Teacher,8,N,N,30,1.012189557,0.512918934
+10,4,Vaknin-Nusbau & Nevo 2017,Receptive vocabulary,Primary School age,Middle or high,Teacher,8,N,N,30,1.123595096,1.156472428
+11,4,Vaknin-Nusbau & Nevo 2017,Miscellaneous,Primary School age,Middle or high,Teacher,8,N,N,30,0.600254904,0.676871447
+12,4,Vaknin-Nusbau & Nevo 2017,Print concepts,Primary School age,Middle or high,Teacher,8,N,N,30,1.132943919,0.469512149
+13,5,Wing-Yin Chow & McBride-Chang 2003,Print concepts,Primary School age,Middle or high,Parent,8,Y,N,57,0.445308921,0.597936111
+14,5,Wing-Yin Chow & McBride-Chang 2003,Print concepts,Primary School age,Middle or high,Parent,8,N,N,57,0.112532517,0.564982224
+15,5,Wing-Yin Chow & McBride-Chang 2003,Receptive vocabulary,Primary School age,Middle or high,Parent,8,Y,N,54,0.243450243,0.605925734
+16,5,Wing-Yin Chow & McBride-Chang 2003,Receptive vocabulary,Primary School age,Middle or high,Parent,8,N,N,55,0.17549676,0.58865806
+17,6,Wing-Yin Chow et al 2008,Print concepts,Primary School age,Middle or high,Parent,12,Y,N,74,0.17775683,0.063481645
+18,6,Wing-Yin Chow et al 2008,Print concepts,Primary School age,Middle or high,Parent,12,Y,N,73,0.005329136,0.062378274
+19,6,Wing-Yin Chow et al 2008,Print concepts,Primary School age,Middle or high,Parent,12,N,N,73,0.012692133,0.062543873
+20,6,Wing-Yin Chow et al 2008,Receptive vocabulary,Primary School age,Middle or high,Parent,12,Y,N,74,0.352849842,0.062814179
+21,6,Wing-Yin Chow et al 2008,Receptive vocabulary,Primary School age,Middle or high,Parent,12,Y,N,73,0.550883667,0.070392358
+22,6,Wing-Yin Chow et al 2008,Receptive vocabulary,Primary School age,Middle or high,Parent,12,N,N,73,0.138956177,0.061332352
+23,6,Wing-Yin Chow et al 2008,Phonological awareness,Primary School age,Middle or high,Parent,12,Y,N,74,0.43121328,0.0586916
+24,6,Wing-Yin Chow et al 2008,Phonological awareness,Primary School age,Middle or high,Parent,12,Y,N,73,0.143956811,0.058419567
+25,6,Wing-Yin Chow et al 2008,Phonological awareness,Primary School age,Middle or high,Parent,12,N,N,73,-0.321194092,0.062714606
+26,6,Wing-Yin Chow et al 2008,Phonological awareness,Primary School age,Middle or high,Parent,12,Y,N,74,-0.225678559,0.073786481
+27,6,Wing-Yin Chow et al 2008,Phonological awareness,Primary School age,Middle or high,Parent,12,Y,N,73,-0.153841829,0.073747441
+28,6,Wing-Yin Chow et al 2008,Phonological awareness,Primary School age,Middle or high,Parent,12,N,N,73,-0.350380709,0.071544874
+29,7,Yeh & Connell 2008,Phonological awareness,Preschool,Low,Teacher,14,N,N,84,0.716482808,0.220942393
+30,7,Yeh & Connell 2008,Phonological awareness,Preschool,Low,Teacher,14,N,N,84,-0.402495302,0.219645924
+31,7,Yeh & Connell 2008,Phonological awareness,Preschool,Low,Teacher,14,N,N,84,0.423216625,0.114724795
+32,7,Yeh & Connell 2008,Phonological awareness,Preschool,Low,Teacher,14,N,N,84,-0.303506323,0.124569546
+33,7,Yeh & Connell 2008,Phonological awareness,Preschool,Low,Teacher,14,N,N,84,-0.2586734,0.147934623
+34,7,Yeh & Connell 2008,Phonological awareness,Preschool,Low,Teacher,14,N,N,84,0.358582032,0.122513549
+35,7,Yeh & Connell 2008,Receptive vocabulary,Preschool,Low,Teacher,14,N,N,84,0.195586556,0.115739325
+36,7,Yeh & Connell 2008,Receptive vocabulary,Preschool,Low,Teacher,14,N,N,84,0.167419522,0.115461698
+37,8,Reese et al 2010,Expressive vocabulary,Preschool,Low,Parent,21,Y,N,22,0.014758891,0.239165949
+38,8,Reese et al 2010,Expressive vocabulary,Preschool,Low,Parent,21,Y,N,21,-0.137221227,0.256004201
+39,8,Reese et al 2010,Print concepts,Preschool,Low,Parent,21,Y,N,23,-0.531385004,0.231798793
+40,8,Reese et al 2010,Print concepts,Preschool,Low,Parent,21,Y,N,23,-0.431613192,0.226746288
+41,9,Korat & Shamir 2007,Receptive vocabulary,Primary School age,Mixed,Researcher,1,N,N,128,0.966011519,0.187452679
+42,9,Korat & Shamir 2007,Phonological awareness,Primary School age,Mixed,Researcher,1,N,N,128,-0.066774009,0.146444224
+43,10,Aram & Biron 2004,Phonological awareness,Preschool,Low,Researcher,33,N,N,62,0.613592025,0.374463177
+44,10,Aram & Biron 2004,Expressive Language,Preschool,Low,Researcher,33,N,N,62,-0.608942269,0.4676938
+45,11,Nelson et al 2010,Print concepts,Preschool,Low,NA,10,N,N,88,0.391281314,0.167054356
+46,11,Nelson et al 2010,Print concepts,Preschool,Low,NA,10,N,N,88,-0.43987071,0.203900481
+47,11,Nelson et al 2010,Phonological awareness,Preschool,Low,NA,10,N,N,88,-0.125018939,0.185940335
+48,11,Nelson et al 2010,Receptive vocabulary,Preschool,Low,NA,10,N,N,88,-0.193864418,0.180218733
+49,12,Fielding-Barnsley & Purdie 2003,Receptive vocabulary,Primary School age,Unknown,Parent,8,Y,N,49,-0.076574201,0.582468379
+50,12,Fielding-Barnsley & Purdie 2003,Phonological awareness,Primary School age,Unknown,Parent,8,Y,N,49,-0.284640487,0.418256656
+51,12,Fielding-Barnsley & Purdie 2003,Phonological awareness,Primary School age,Unknown,Parent,8,Y,N,49,0.207823519,0.655203493
+52,12,Fielding-Barnsley & Purdie 2003,Phonological awareness,Primary School age,Unknown,Parent,8,Y,N,49,-0.247061213,0.441348868
+53,12,Fielding-Barnsley & Purdie 2003,Print concepts,Primary School age,Unknown,Parent,8,Y,N,49,-0.104599304,0.574391361
+54,13,Segal-Drori et al 2010,Phonological awareness,Primary School age,Low,Teacher,NA,N,N,64,0.384801329,0.160341199
+55,13,Segal-Drori et al 2010,Phonological awareness,Primary School age,Low,Teacher,NA,N,N,64,0.572110568,0.146445721
+56,13,Segal-Drori et al 2010,Print concepts,Primary School age,Low,Teacher,NA,N,N,64,1.433330785,0.236707492
+57,13,Segal-Drori et al 2010,Print concepts,Primary School age,Low,Teacher,NA,N,N,64,0.600346436,0.146024734
+58,14,Coyne et al 2010,Receptive vocabulary,Preschool,Low,Researcher,18,N,N,124,8.124530543,2.173642096
+59,14,Coyne et al 2010,Receptive vocabulary,Preschool,Low,Researcher,18,N,N,124,0.131170566,0.164891094
+60,15,Blom-Hoffman et al 2007,Expressive Language,Preschool,Mixed,Parent,12,Y,N,18,0.774657656,0.332019715
+61,15,Blom-Hoffman et al 2007,Expressive Language,Preschool,Mixed,Parent,12,Y,Y,18,1.119648593,0.391167179
+62,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,N,286,-0.155435441,0.085523564
+63,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,N,298,-0.236123053,0.108841861
+64,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,N,478,-0.012495181,0.081336779
+65,16,Bianco et al 2010,Phonological awareness,Preschool,Mixed,Teacher,14,N,N,286,0.263303694,0.085916139
+66,16,Bianco et al 2010,Phonological awareness,Preschool,Mixed,Teacher,14,N,N,298,-0.327284622,0.114375849
+67,16,Bianco et al 2010,Phonological awareness,Preschool,Mixed,Teacher,14,N,N,478,0.337428447,0.081786845
+68,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,Y,183,-0.16220985,0.095074824
+69,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,Y,202,0.011364844,0.120229537
+70,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,Y,297,0.071595865,0.090005308
+71,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,N,247,-0.190327334,0.138635196
+72,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,N,309,-0.53265696,0.12575178
+73,16,Bianco et al 2010,Miscellaneous,Preschool,Mixed,Teacher,14,N,N,451,-0.03832145,0.104963472
+74,16,Bianco et al 2010,Phonological awareness,Preschool,Mixed,Teacher,14,N,N,247,0.122065597,0.139236778
+75,16,Bianco et al 2010,Phonological awareness,Preschool,Mixed,Teacher,14,N,N,309,0.24747104,0.123341127
+76,16,Bianco et al 2010,Phonological awareness,Preschool,Mixed,Teacher,14,N,N,451,0.389268881,0.105852129
+77,17,Biemiller & Boote 2006 STUDY 2,Receptive vocabulary,Primary School age,Mixed,Teacher,2,N,N,53,1.629151636,0.538020968
+78,18,Bortnem 2005,Receptive vocabulary,Preschool,Low,Researcher,12,N,N,37,-0.089754515,0.800419114
+79,18,Bortnem 2005,Receptive vocabulary,Preschool,Low,Researcher,12,N,N,40,-0.113556941,0.507358387
+80,18,Bortnem 2005,Expressive vocabulary,Preschool,Low,Researcher,12,N,N,37,0.200628987,0.531713775
+81,18,Bortnem 2005,Expressive vocabulary,Preschool,Low,Researcher,12,N,N,40,0.378916472,0.503836156
+82,19,Mukerjee 2002,Receptive vocabulary,Preschool,Unknown,Teacher,6,N,N,47,0.018782587,0.360513246
+83,19,Mukerjee 2002,Receptive vocabulary,Preschool,Unknown,Teacher,6,N,N,32,0.201859489,0.374325463
+84,19,Mukerjee 2002,Expressive vocabulary,Preschool,Unknown,Teacher,6,N,N,47,-0.249304494,0.350160164
+85,19,Mukerjee 2002,Expressive vocabulary,Preschool,Unknown,Teacher,6,N,N,32,0.040082031,0.357766714
+86,19,Mukerjee 2002,Receptive vocabulary,Preschool,Unknown,Teacher,6,N,Y,36,-0.567208133,0.384176217
+87,19,Mukerjee 2002,Receptive vocabulary,Preschool,Unknown,Teacher,6,N,Y,27,-0.225685103,0.451031911
+88,19,Mukerjee 2002,Expressive vocabulary,Preschool,Unknown,Teacher,6,N,Y,36,-0.53967195,0.359599056
+89,19,Mukerjee 2002,Expressive vocabulary,Preschool,Unknown,Teacher,6,N,Y,27,-0.296157199,0.387649303
+90,20,Crevecoeur 2008,Receptive vocabulary,Primary School age,Low,Researcher,18,N,N,74,0.232289281,0.427019878
+91,21,Jacobi-vessels 2008,Print concepts,Primary School age,Mixed,Researcher,7,N,N,16,-0.288578166,0.778891572
+92,21,Jacobi-vessels 2008,Print concepts,Primary School age,Mixed,Researcher,7,N,N,16,0.495303825,0.732388327
+93,21,Jacobi-vessels 2008,Phonological awareness,Primary School age,Mixed,Researcher,7,N,N,16,-0.470635569,0.867179195
+94,21,Jacobi-vessels 2008,Phonological awareness,Primary School age,Mixed,Researcher,7,N,N,16,0.348602349,0.813444074
+95,21,Jacobi-vessels 2008,Phonological awareness,Primary School age,Mixed,Researcher,7,N,N,16,-0.728772189,0.821832267
+96,21,Jacobi-vessels 2008,Phonological awareness,Primary School age,Mixed,Researcher,7,N,N,16,-0.688691122,1.235945061
+97,21,Jacobi-vessels 2008,Phonological awareness,Primary School age,Mixed,Researcher,7,N,N,16,-0.484984255,0.752952236
+98,21,Jacobi-vessels 2008,Phonological awareness,Primary School age,Mixed,Researcher,7,N,N,16,1.07678601,1.878214015
+99,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,3.150703537,5.542427679
+100,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,3.880262896,8.475718116
+101,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,4.031650432,10.43950554
+102,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,3.499308989,6.028107263
+103,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,4.5108002,12.27637111
+104,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,4.217304991,9.401998913
+105,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,3.886898407,13.51607829
+106,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,3.207506068,12.14696238
+107,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,5.23138121,18.31099304
+108,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,3.674800483,11.83054483
+109,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,4.335112249,8.680294925
+110,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,4.936745869,21.72568919
+111,22,Elmonayer (2013),Phonological awareness,Primary School age,Middle or high,Teacher,8,Y,N,67,6.852589177,30.91040687
+112,23,Gonzalez et al. (2011),Receptive vocabulary,Preschool,Low,Teacher,18,N,N,148,0.372262461,0.064240821
+113,23,Gonzalez et al. (2011),Expressive vocabulary,Preschool,Low,Teacher,18,N,N,148,-0.048573389,0.071371095
+114,23,Gonzalez et al. (2011),Receptive vocabulary,Preschool,Low,Teacher,18,N,N,148,0.640893624,0.097908273
+115,23,Gonzalez et al. (2011),Expressive vocabulary,Preschool,Low,Teacher,18,N,N,148,1.282228459,0.125895634
+116,24,Korat et al. (2013),Phonological awareness,Preschool,Low,Parent,2,N,N,60,0.564019187,0.075201193
+117,24,Korat et al. (2013),Phonological awareness,Preschool,Low,Parent,2,N,N,60,0.802434383,0.077685564
+118,24,Korat et al. (2013),Receptive vocabulary,Preschool,Low,Parent,2,N,N,60,0.808034227,0.09721809
+119,24,Korat et al. (2013),Phonological awareness,Preschool,Low,Parent,2,N,N,60,0.389024649,0.0733719
+120,24,Korat et al. (2013),Phonological awareness,Preschool,Low,Parent,2,N,N,60,0.543568688,0.074972285
+121,24,Korat et al. (2013),Receptive vocabulary,Preschool,Low,Parent,2,N,N,60,0.978978661,0.112445556
+122,25,Kotaman (2013),Receptive vocabulary,Preschool,Middle or high,Parent,7,Y,N,40,0.435276169,0.122580538
+123,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,0.084522314,0.417196687
+124,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,-0.066398978,0.138005019
+125,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,0.417767146,0.118901463
+126,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,-0.034680762,0.179862358
+127,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,0.240905209,0.53281895
+128,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,0.114530185,0.179666959
+129,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,-29.1589404,14.17865412
+130,26,Lever and Senechal (2011),Expressive Language,Primary School age,Mixed,Researcher,8,Y,N,40,-0.077889706,0.2383199
+131,26,Lever and Senechal (2011),Expressive vocabulary,Primary School age,Mixed,Researcher,8,Y,N,40,1.465334512,0.232636906
+132,27,Butler (2012),Print concepts,Preschool,Low,Teacher,43,N,N,354,1.20623561,0.10146074
+133,27,Butler (2012),Receptive vocabulary,Preschool,Low,Teacher,43,N,N,354,0.943906464,0.072223157
+134,27,Butler (2012),Phonological awareness,Preschool,Low,Teacher,43,N,N,354,1.636436737,0.08732542
+135,27,Butler (2012),Print concepts,Preschool,Low,Teacher,43,N,N,354,3.254716668,0.180621296
+136,28,Carson (2012) THESIS,Expressive vocabulary,Preschool,Low,NA,30,Y,N,124,0.428734786,0.183269946
+137,28,Carson (2012) THESIS,Phonological awareness,Preschool,Low,NA,30,Y,N,124,0.805988889,0.33578714
+138,28,Carson (2012) THESIS,Phonological awareness,Preschool,Low,NA,30,Y,N,124,0.591545324,0.225938137
+139,28,Carson (2012) THESIS,Expressive vocabulary,Preschool,Low,NA,30,Y,N,118,0.317350478,0.168808755
+140,28,Carson (2012) THESIS,Phonological awareness,Preschool,Low,NA,30,Y,N,118,0.389333352,0.159739352
+141,28,Carson (2012) THESIS,Phonological awareness,Preschool,Low,NA,30,Y,N,118,0.499579493,0.159044047
+142,29,Mihai (2015),Receptive vocabulary,Preschool,Low,Teacher,30,N,N,63,0.276261018,0.310089042
+143,29,Mihai (2015),Miscellaneous,Preschool,Low,Teacher,30,N,N,63,0.56876669,0.315938443
+144,30,Vaquero (2014),Receptive vocabulary,Preschool,Middle or high,Parent,12,N,N,20,0.659360647,0.362147698
+145,30,Vaquero (2014),Expressive vocabulary,Preschool,Middle or high,Parent,12,N,N,20,0.279267962,0.316749158
+146,30,Vaquero (2014),Receptive vocabulary,Preschool,Middle or high,Parent,12,N,N,20,0.754864913,0.358104433
+147,30,Vaquero (2014),Print concepts,Preschool,Middle or high,Parent,12,N,N,20,0.934317335,0.488762916
+148,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,N,20,0.896696881,0.286802436
+149,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,N,20,0.166155963,0.258412028
+150,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,N,20,0.682839021,0.328715292
+151,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,N,20,0.281480588,0.270706575
+152,30,Vaquero (2014),Receptive vocabulary,Preschool,Middle or high,Parent,12,N,Y,18,-0.14690255,0.354762734
+153,30,Vaquero (2014),Expressive vocabulary,Preschool,Middle or high,Parent,12,N,Y,18,-0.205191983,0.359035597
+154,30,Vaquero (2014),Receptive vocabulary,Preschool,Middle or high,Parent,12,N,Y,18,0.253339643,0.662380614
+155,30,Vaquero (2014),Print concepts,Preschool,Middle or high,Parent,12,N,Y,18,-0.569063377,1.59463438
+156,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,Y,18,0.869381535,0.484558181
+157,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,Y,18,0.267778638,0.417467283
+158,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,Y,18,0.198627341,0.483240004
+159,30,Vaquero (2014),Expressive Language,Preschool,Middle or high,Parent,12,N,Y,18,0.291078527,0.447190221
+160,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,N,69,-0.698982424,0.108957
+161,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,N,69,-0.580932545,0.088822091
+162,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,N,69,-0.221716695,0.08426888
+163,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,N,69,-0.864900084,0.143589597
+164,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,N,69,0.192454808,0.071484644
+165,31,Levin and Aram (2012),Expressive vocabulary,Primary School age,Low,Parent,8,N,N,69,-0.143309545,0.069747697
+166,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,N,69,0.206971648,0.073330363
+167,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,Y,69,-0.216059735,0.110059349
+168,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,Y,69,-0.170232968,0.090399162
+169,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,Y,69,-0.262198676,0.092593794
+170,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,Y,69,-0.307053397,0.15402149
+171,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,Y,69,0.086915074,0.094019452
+172,31,Levin and Aram (2012),Expressive vocabulary,Primary School age,Low,Parent,8,N,Y,69,0.541846566,0.064836385
+173,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,Y,69,0.655532976,0.084292154
+174,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,N,65,-0.083778282,0.093524957
+175,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,N,65,0.022994247,0.078828199
+176,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,N,65,-0.089532321,0.09136771
+177,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,N,65,0.204756261,0.117709265
+178,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,N,65,0.064839299,0.075918744
+179,31,Levin and Aram (2012),Expressive vocabulary,Primary School age,Low,Parent,8,N,N,65,-0.029062507,0.070798569
+180,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,N,65,0.357180131,0.078447353
+181,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,Y,65,-0.033070374,0.111688744
+182,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,Y,65,0.135936581,0.088573753
+183,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,Y,65,-0.256816396,0.107739738
+184,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,Y,65,-0.008630401,0.1575854
+185,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,Y,65,-0.120415841,0.097707843
+186,31,Levin and Aram (2012),Expressive vocabulary,Primary School age,Low,Parent,8,N,Y,65,0.177604209,0.072522878
+187,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,Y,65,0.297023477,0.097229988
+188,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,N,62,0.164735199,0.088356599
+189,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,N,62,0.396120425,0.078351362
+190,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,N,62,0.120196925,0.088999934
+191,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,N,62,0.505559547,0.112212811
+192,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,N,62,0.338070475,0.076595078
+193,31,Levin and Aram (2012),Expressive vocabulary,Primary School age,Low,Parent,8,N,N,62,-0.116785258,0.074839578
+194,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,N,62,0.553743315,0.080849074
+195,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,Y,62,0.500129294,0.096543751
+196,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,Y,62,0.451127541,0.087681371
+197,31,Levin and Aram (2012),Print concepts,Primary School age,Low,Parent,8,N,Y,62,0.100054034,0.097190373
+198,31,Levin and Aram (2012),Phonological awareness,Primary School age,Low,Parent,8,N,Y,62,0.046935236,0.15211001
+199,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,Y,62,0.244760153,0.090258634
+200,31,Levin and Aram (2012),Expressive vocabulary,Primary School age,Low,Parent,8,N,Y,62,-0.131944883,0.080438304
+201,31,Levin and Aram (2012),Receptive vocabulary,Primary School age,Low,Parent,8,N,Y,62,0.474044127,0.095743506
+202,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.053570449,0.260957647
+203,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.161318849,0.25041452
+204,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.007881123,0.289070438
+205,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.153801944,0.259419733
+206,32,"Crain-Thoreson & Dale, 1999",Receptive vocabulary,Preschool,Low,Teacher,8,Y,N,24,-0.064312662,0.208363401
+207,32,"Crain-Thoreson & Dale, 1999",Expressive vocabulary,Preschool,Low,Teacher,8,Y,N,24,0.394944386,0.217707742
+208,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.219287765,0.303473758
+209,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.276857087,0.262384998
+210,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,-0.00376481,0.280790814
+211,32,"Crain-Thoreson & Dale, 1999",Expressive Language,Preschool,Low,Teacher,8,Y,N,24,0.16091954,0.264208027
+212,32,"Crain-Thoreson & Dale, 1999",Receptive vocabulary,Preschool,Low,Teacher,8,Y,N,24,0.259930519,0.215681935
+213,32,"Crain-Thoreson & Dale, 1999",Expressive vocabulary,Preschool,Low,Teacher,8,Y,N,24,-0.160871275,0.206944489
+214,33,Lonigan et al 1999,Receptive vocabulary,Preschool,Low,NA,6,N,N,61,-0.380961276,0.260074093
+215,33,Lonigan et al 1999,Expressive vocabulary,Preschool,Low,NA,6,N,N,61,0.059129086,0.259188329
+216,33,Lonigan et al 1999,Expressive Language,Preschool,Low,NA,6,N,N,61,0.305112937,0.261302151
+217,33,Lonigan et al 1999,Receptive vocabulary,Preschool,Low,NA,6,Y,N,66,-0.04281284,0.255054303
+218,33,Lonigan et al 1999,Expressive vocabulary,Preschool,Low,NA,6,Y,N,66,0.038503327,0.251882605
+219,33,Lonigan et al 1999,Expressive Language,Preschool,Low,NA,6,Y,N,66,0.461734122,0.263881057
+220,34,Neuman 1999,Receptive vocabulary,Preschool,Low,Teacher,30,N,N,500,-0.02464307,0.024646466
+221,34,Neuman 1999,Print concepts,Preschool,Low,Teacher,30,N,N,500,0.537353511,0.026103962
+222,34,Neuman 1999,Print concepts,Preschool,Low,Teacher,30,N,N,500,0.168503968,0.030495807
+223,35,"Lonigan & Whitehurst, 1998",Receptive vocabulary,Preschool,Low,Teacher,6,Y,N,27,-0.343024631,0.500888129
+224,35,"Lonigan & Whitehurst, 1998",Expressive vocabulary,Preschool,Low,Teacher,6,Y,N,27,-0.564364547,0.454917857
+225,35,"Lonigan & Whitehurst, 1998",Expressive Language,Preschool,Low,Teacher,6,Y,N,27,-0.135573868,0.697089714
+226,35,"Lonigan & Whitehurst, 1998",Receptive vocabulary,Preschool,Low,Parent,6,Y,N,20,-0.080779352,0.630614287
+227,35,"Lonigan & Whitehurst, 1998",Expressive vocabulary,Preschool,Low,Parent,6,Y,N,20,0.161672212,0.558924967
+228,35,"Lonigan & Whitehurst, 1998",Expressive Language,Preschool,Low,Parent,6,Y,N,20,0.071405905,0.698982416
+229,35,"Lonigan & Whitehurst, 1998",Receptive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,21,0.158593329,0.632220873
+230,35,"Lonigan & Whitehurst, 1998",Expressive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,21,0.035694023,0.554477658
+231,35,"Lonigan & Whitehurst, 1998",Expressive Language,Preschool,Low,Combined - Teacher and Parent,6,Y,N,21,1.041131191,1.411880309
+232,35,"Lonigan & Whitehurst, 1998",Receptive vocabulary,Preschool,Low,Teacher,6,Y,N,31,-0.153883026,0.432733923
+233,35,"Lonigan & Whitehurst, 1998",Expressive vocabulary,Preschool,Low,Teacher,6,Y,N,31,0.395892353,0.545746447
+234,35,"Lonigan & Whitehurst, 1998",Expressive Language,Preschool,Low,Teacher,6,Y,N,31,0.634981856,0.530428763
+235,35,"Lonigan & Whitehurst, 1998",Receptive vocabulary,Preschool,Low,Parent,6,Y,N,23,-0.047653545,0.689319021
+236,35,"Lonigan & Whitehurst, 1998",Expressive vocabulary,Preschool,Low,Parent,6,Y,N,23,0.827649263,2.349712208
+237,35,"Lonigan & Whitehurst, 1998",Expressive Language,Preschool,Low,Parent,6,Y,N,23,0.606061865,1.028107561
+238,35,"Lonigan & Whitehurst, 1998",Receptive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,23,-0.011276819,0.659925976
+239,35,"Lonigan & Whitehurst, 1998",Expressive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,23,0.3379814,0.924417459
+240,35,"Lonigan & Whitehurst, 1998",Expressive Language,Preschool,Low,Combined - Teacher and Parent,6,Y,N,23,1.646379035,1.945818246
+241,36,"Sheets & Buyer, 1999",Receptive vocabulary,Preschool,Unknown,Parent,NA,N,N,29,0.236638124,0.411086134
+242,36,"Sheets & Buyer, 1999",Receptive vocabulary,Primary School age,Unknown,Parent,NA,N,N,28,-0.526864409,0.430722062
+243,37,"Valdez-Menchaca & Whitehurst, 1992",Receptive vocabulary,Preschool,Low,Researcher,6.5,Y,N,20,1.234175073,0.354016064
+244,37,"Valdez-Menchaca & Whitehurst, 1992",Expressive vocabulary,Preschool,Low,Researcher,6.5,Y,N,20,1.33011551,0.390018238
+245,38,"Whitehurst et al, 1994b",Expressive Language,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.079976572,0.084112042
+246,38,"Whitehurst et al, 1994b",Receptive vocabulary,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,-0.034264684,0.084550253
+247,38,"Whitehurst et al, 1994b",Expressive vocabulary,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.119201164,0.087715705
+248,38,"Whitehurst et al, 1994b",Expressive Language,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.303679157,0.088414012
+249,38,"Whitehurst et al, 1994b",Print concepts,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.447083203,0.162784936
+250,38,"Whitehurst et al, 1994b",Miscellaneous,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,1.442475995,0.170195026
+251,38,"Whitehurst et al, 1994b",Phonological awareness,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.01423496,0.084163258
+252,38,"Whitehurst et al, 1994b",Phonological awareness,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.025306596,0.1608991
+253,38,"Whitehurst et al, 1994b",Phonological awareness,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.158741377,0.098175572
+254,38,"Whitehurst et al, 1994b",Phonological awareness,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.553129893,0.089280355
+255,38,"Whitehurst et al, 1994b",Print concepts,Preschool,Low,Combined - Teacher and Parent,30,Y,N,167,0.35429235,0.087560516
+256,39,"Whitehurst et al, 1994a",Expressive vocabulary,Preschool,Low,Teacher,6,Y,N,50,0.372558659,0.289646611
+257,39,"Whitehurst et al, 1994a",Receptive vocabulary,Preschool,Low,Teacher,6,Y,N,50,0.163564085,0.274611796
+258,39,"Whitehurst et al, 1994a",Expressive vocabulary,Preschool,Low,Teacher,6,Y,N,50,0.317451096,0.333121685
+259,39,"Whitehurst et al, 1994a",Expressive Language,Preschool,Low,Teacher,6,Y,N,50,-0.06396389,0.274268585
+260,39,"Whitehurst et al, 1994a",Expressive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,44,0.686022375,0.370628393
+261,39,"Whitehurst et al, 1994a",Receptive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,44,0.409818573,0.30812893
+262,39,"Whitehurst et al, 1994a",Expressive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,N,44,0.585991158,0.374184158
+263,39,"Whitehurst et al, 1994a",Expressive Language,Preschool,Low,Combined - Teacher and Parent,6,Y,N,44,-0.357444148,0.291205158
+264,39,"Whitehurst et al, 1994a",Expressive vocabulary,Preschool,Low,Teacher,6,Y,Y,50,0.38954139,0.338367032
+265,39,"Whitehurst et al, 1994a",Receptive vocabulary,Preschool,Low,Teacher,6,Y,Y,50,-0.216540306,0.278065199
+266,39,"Whitehurst et al, 1994a",Expressive vocabulary,Preschool,Low,Teacher,6,Y,Y,50,-0.141786622,0.290346466
+267,39,"Whitehurst et al, 1994a",Expressive Language,Preschool,Low,Combined - Teacher and Parent,6,Y,Y,44,0.257784481,0.349885038
+268,39,"Whitehurst et al, 1994a",Receptive vocabulary,Preschool,Low,Combined - Teacher and Parent,6,Y,Y,44,0.181803788,0.289343752
+269,39,"Whitehurst et al, 1994a",Expressive Language,Preschool,Low,Combined - Teacher and Parent,6,Y,Y,44,-0.092935479,0.309728093
+270,40,"Huebner, 2000b",Expressive vocabulary,Preschool,Middle or high,Parent,6,Y,N,114,-0.326689963,0.045660651
+271,40,"Huebner, 2000b",Receptive vocabulary,Preschool,Middle or high,Parent,6,Y,N,115,0.001190668,0.048844745
+272,41,Boit 2010,Receptive vocabulary,Preschool,Low,Teacher,8,Y,N,40,0.439579596,0.455201121
+273,41,Boit 2010,Receptive vocabulary,Preschool,Low,Teacher,8,Y,N,40,1.548839031,0.764541737
+274,41,Boit 2010,Miscellaneous,Preschool,Low,Teacher,8,Y,N,40,0.01711254,0.370458332
+275,41,Boit 2010,Miscellaneous,Preschool,Low,Teacher,8,Y,N,40,1.409077999,0.707275674
+276,42,Lefebvre et al. 2011,Receptive vocabulary,Preschool,Mixed,Researcher,10,Y,N,22,2.95169016,1.892798658
+277,42,Lefebvre et al. 2011,Receptive vocabulary,Preschool,Mixed,Researcher,10,Y,N,25,1.960881832,0.877538415
+278,42,Lefebvre et al. 2011,Print concepts,Preschool,Mixed,Researcher,10,Y,N,22,1.951899454,1.295285585
+279,42,Lefebvre et al. 2011,Print concepts,Preschool,Mixed,Researcher,10,Y,N,25,2.340357691,1.384484025
+280,42,Lefebvre et al. 2011,Phonological awareness,Preschool,Mixed,Researcher,10,Y,N,22,1.442286874,0.947493403
+281,42,Lefebvre et al. 2011,Phonological awareness,Preschool,Mixed,Researcher,10,Y,N,25,0.012294419,0.350509484
+282,43,"Fontes & Cardoso-Martins, 2004",Print concepts,Primary School age,Low,Researcher,16,N,N,38,1.078751531,0.426739721
+283,43,"Fontes & Cardoso-Martins, 2004",Phonological awareness,Primary School age,Low,Researcher,16,N,N,38,1.241355659,0.323668558
+284,43,"Fontes & Cardoso-Martins, 2004",Receptive vocabulary,Primary School age,Low,Researcher,16,N,N,38,0.457885252,0.348320595
+285,44,Teepe 2017,Receptive vocabulary,Preschool,Mixed,Parent,2,N,N,71,0.054789408,0.315823268
+286,44,Teepe 2017,Expressive vocabulary,Preschool,Mixed,Parent,2,N,N,71,0.205621276,0.331163151
+287,45,Bunucci 1997,Phonological awareness,Preschool,Middle or high,Teacher,4,N,N,39,-0.026651508,0.639393754
+288,45,Bunucci 1997,Phonological awareness,Preschool,Middle or high,Teacher,4,N,Y,39,0.379466716,0.669758781
+289,46,Fritz 1990,Print concepts,Primary School age,Low,Researcher,13,N,N,42,0.802118321,0.921287113
+290,46,Fritz 1990,Print concepts,Primary School age,Low,Researcher,13,N,N,40,1.1240841,0.912463046
+291,46,Fritz 1990,Print concepts,Primary School age,Low,Researcher,13,N,Y,39,0.43944487,0.699275894
+292,46,Fritz 1990,Print concepts,Primary School age,Low,Researcher,13,N,Y,36,0.345542375,0.743837713
+293,47,Herrell 1989,Expressive Language,Preschool,Low,NA,10,N,N,81,0.41040309,0.105636908
+294,48,Witt 2000,Print concepts,Preschool,Low,Researcher,6,N,N,15,1.993158894,1.987832266
+295,48,Witt 2000,Print concepts,Preschool,Low,Researcher,6,N,N,15,2.101680361,2.081839101
+296,49,Murray et al 2016,Receptive vocabulary,Preschool,Low,Parent,8,Y,N,82,0.953414379,0.153563959
+297,49,Murray et al 2016,Expressive vocabulary,Preschool,Low,Parent,8,Y,N,82,5.256237309,0.845463488
+298,49,Murray et al 2016,Receptive vocabulary,Preschool,Low,Parent,8,Y,N,82,0.64999765,0.089430243
+299,50,Woods 2017,Print concepts,Preschool,Low,Parent,10,Y,N,19,-0.087534619,0.284791156
+300,50,Woods 2017,Print concepts,Preschool,Low,Parent,10,Y,N,19,-0.231910832,0.406520778
+301,50,Woods 2017,Receptive vocabulary,Preschool,Low,Parent,10,Y,N,19,-0.021407705,0.3435563
+302,50,Woods 2017,Expressive vocabulary,Preschool,Low,Parent,10,Y,N,19,0.321016011,0.282444267
+303,51,Silverman et al. (2013),Receptive vocabulary,Preschool,Low,Teacher,12,N,N,179,0,0.071581815
+304,51,Silverman et al. (2013),Receptive vocabulary,Preschool,Low,Teacher,12,N,N,179,0.54850635,0.092973637
+305,52,Tse and Nicholson (2014),Phonological awareness,Primary School age,Low,Teacher,12,N,N,48,0.623801839,3.089045769
+306,52,Tse and Nicholson (2014),Receptive vocabulary,Primary School age,Low,Teacher,12,N,N,48,-0.235529043,0.479656106
+307,52,Tse and Nicholson (2014),Phonological awareness,Primary School age,Low,Teacher,12,N,N,48,-1.824171648,3.02592233
+308,52,Tse and Nicholson (2014),Receptive vocabulary,Primary School age,Low,Teacher,12,N,N,48,0.413100887,0.518400225
+309,52,Tse and Nicholson (2014),Phonological awareness,Primary School age,Low,Teacher,12,N,N,48,-0.068477792,0.460826446
+310,52,Tse and Nicholson (2014),Receptive vocabulary,Primary School age,Low,Teacher,12,N,N,48,-0.291570685,0.4165484
+311,53,Hassinger-Das (2013),Receptive vocabulary,Primary School age,Low,Researcher,8,Y,N,82,0.227048644,0.078212499
+312,53,Hassinger-Das (2013),Receptive vocabulary,Primary School age,Low,Researcher,8,Y,N,82,0.389645849,0.087228615
+313,53,Hassinger-Das (2013),Receptive vocabulary,Primary School age,Low,Researcher,8,Y,Y,82,0.407917903,0.09705555
+314,53,Hassinger-Das (2013),Receptive vocabulary,Primary School age,Low,Researcher,8,Y,Y,82,0.673285107,0.114585545
+315,54,Crandell 2010,Receptive vocabulary,Preschool,Low,Teacher,12,N,N,193,0.752539996,0.231192148
+316,54,Crandell 2010,Receptive vocabulary,Preschool,Low,Teacher,12,N,N,193,0.123864345,0.160196153

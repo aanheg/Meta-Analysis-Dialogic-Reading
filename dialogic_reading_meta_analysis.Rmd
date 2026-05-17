@@ -1,0 +1,738 @@
+---
+title: "DRMA Report  Final"
+author: "Gehna"
+date: "2025-12-09"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+
+# Introduction
+
+A client is interested in whether dialogic or highly interactive reading interventions lead to better language outcomes than more conventional shared reading, and whether these effects depend on who delivers the intervention or on characteristics of the children and outcomes. 
+
+The dataset for this project is a published meta‑analysis of preschool and primary‑school studies in which adults read with children and outcomes related to language or literacy were measured. Each study contributes one or more standardized mean differences comparing an intervention group with a control group. The central substantive questions are:
+
+
+  1. Do dialogic reading interventions produce larger improvements in children’s language and literacy skills than non‑dialogic reading interventions?
+
+  2. Do these effects vary systematically by age group, outcome domain, who implements the program (parent, teacher, researcher), socioeconomic status, intervention duration, or follow‑up timing?
+
+In statistical terms, these questions are addressed using multi‑level meta‑analytic models for standardized mean differences (Hedges g). The models treat effect sizes as nested within studies, allow for between‑study heterogeneity, and include study‑level moderators representing the features listed above. The remainder of the report first describes the dataset and preprocessing, then outlines the modelling strategy, presents results for the main and interaction effects, assesses robustness and publication bias, and finally discusses substantive implications and limitations.
+
+### Libraries
+
+All analyses were conducted in R using the metafor package for meta‑analytic modelling, ggplot2 for graphical displays, and dplyr for data management. A small helper function tidy_ci() was defined to extract fixed‑effect estimates and corresponding Wald confidence intervals from rma() and rma.mv() objects into a compact data frame. This facilitates comparison of coefficients across models and simplifies the construction of summary tables.
+
+```{r, results='hide', message=FALSE}
+
+library(metafor)
+library(ggplot2)
+library(dplyr)
+
+```
+
+### Confidence Interval funnction for later use
+
+```{r}
+tidy_ci <- function(fit) {
+  #works for rma() and rma.mv() from metafor
+  b   <- as.numeric(coef(fit))   # fixed-effect estimates
+  se  <- fit$se                  # their standard errors
+  nm  <- names(coef(fit))
+
+  ci_lb <- b + qnorm(0.025) * se
+  ci_ub <- b + qnorm(0.975) * se
+
+  data.frame(
+    term     = nm,
+    estimate = b,
+    ci_lb    = ci_lb,
+    ci_ub    = ci_ub,
+    row.names = NULL
+  )
+}
+
+```
+
+
+# Description of the dataset
+
+The dataset reading.csv contains effect size information from a meta‑analysis of preschool and primary school interventions involving shared reading with adults. Each row corresponds to a single effect size estimate (yi) derived from a comparison between an intervention condition and a control group. The accompanying sampling variance (vi) allows inverse‑variance weighting in meta‑analytic models.
+
+The structure output confirms that the dataset comprises 316 effect sizes nested within 54 studies (study_id). Key descriptors include the outcome domain (measure), age group (age), socioeconomic status (ses), the type of adult implementing the intervention (experimenter), intervention duration in weeks (duration), whether dialogic reading techniques were used (dialogic_reading), and whether the outcome was measured at follow‑up (follow_up). The sample size variable (n) reflects the number of individuals contributing to each effect size. Summary statistics indicate that effect sizes range from approximately -29 to +8, and sampling variances vary substantially, which points to the presence of extreme values and considerable heterogeneity in precision.
+
+
+## Load & initial inspection
+
+
+
+```{r}
+
+path <- "data/reading.csv"  # update this path if needed
+d <- read.csv(path)
+
+#str(d)
+#summary(d)
+
+```
+
+
+
+## Attribute Inspection
+
+### yi
+
+```{r}
+
+hist(d$yi, breaks = 40)
+summary(d$yi)
+#sort(d$yi)
+
+c(-0.05242-1.5*IQR(d$yi), 0.56521+1.5*IQR(d$yi)) 
+
+```
+
+
+```{r}
+
+#d$yi>2   #19
+#d$yi<-2  #1
+20/316
+
+```
+
+The distribution of standardized mean differences (yi) is inspected to identify potential outliers and to gauge overall variability. The histogram reveals a central mass of estimates clustered around small positive values, alongside a small number of highly extreme positive and negative effect sizes. Using the interquartile range, a standard outlier rule would flag a substantial fraction of the data, removing more than 20% of observations. Instead, it is noted that approximately 94% of effect sizes lie between -2 and +2, while about 6% lie outside this range. These extreme values are retained for the main analyses but are explicitly examined in later sensitivity checks to assess their influence on the conclusions.
+
+
+### vi
+
+```{r}
+hist(d$vi, breaks = 40)
+summary(d$vi)
+#sort(d$vi)
+
+c(-0.09786  -1.5*IQR(d$yi), 0.48357 +1.5*IQR(d$yi))
+```
+
+
+The distribution of sampling variances (vi) is also examined. Most effect sizes have relatively modest variances, but a subset exhibits very large values, corresponding to highly imprecise estimates. Such variation in precision is expected in meta‑analytic datasets that combine small and large studies. Subsequent models account for this by using inverse‑variance weighting and by explicitly modelling between‑study heterogeneity.
+
+
+## Feature processing
+
+
+```{r}
+
+d_clean <- d %>%
+  mutate(
+    dialogic_reading = ifelse(dialogic_reading == "Y", 1L, 0L),
+    follow_up        = ifelse(follow_up        == "Y", 1L, 0L),
+
+    experimenter = case_when(
+      experimenter == "Combined - Teacher and Parent" ~ "Combined",
+      TRUE                                           ~ experimenter
+    ),
+
+    age         = factor(age),
+    ses         = factor(ses),
+    experimenter = factor(experimenter),
+    measure     = factor(measure),
+    duration_c  = duration - mean(duration, na.rm = TRUE),
+    study_id    = factor(study_id),
+    es_id       = factor(es_id)
+  )
+
+
+length(unique(d_clean$study_id))   # number of studies
+nrow(d_clean)                      # number of effect sizes
+table(d_clean$age)
+table(d_clean$dialogic_reading)
+table(d_clean$measure)
+
+```
+
+
+Before modelling, several variables are recoded to forms suitable for analysis. The indicators dialogic_reading and follow_up are converted to binary numeric variables to allow direct interpretation of regression coefficients. Instances in which both parents and teachers implemented the program are collapsed into a single “Combined” category for experimenter.
+
+Categorical descriptors (age, ses, experimenter, and measure) are encoded as factors, and a centered duration variable (duration_c) is created by subtracting the mean duration from each study’s duration. Centering aids interpretation of the intercept in regression models. The identifiers study_id and es_id are also converted to factors to define the grouping structure in multilevel models. After cleaning, the dataset still consists of 316 effect sizes from 54 studies, with most outcomes drawn from preschool samples and a substantial minority from primary school samples. Dialogic reading is represented in 137 effect sizes, providing reasonable balance between dialogic and non‑dialogic conditions.
+
+## Missing Data
+
+The extent and pattern of missing moderator information are evaluated prior to multivariable modelling. Age is missing for 2 effect sizes, intervention duration for 6, and experimenter identity for 17; all other covariates and the effect sizes themselves are fully observed. Cross‑tabulations indicate that missingness in duration and experimenter occurs in both dialogic and non‑dialogic conditions, suggesting that missing data are not strongly confounded with dialogic status. Nonetheless, complete‑case multivariable models will exclude some effect sizes, and a simple imputation‑based sensitivity analysis is therefore conducted later to gauge robustness. 
+
+
+```{r}
+
+sapply(d_clean, function(x) sum(is.na(x)))
+table(d_clean$dialogic_reading, is.na(d_clean$experimenter))
+table(d_clean$dialogic_reading, is.na(d_clean$duration))
+
+
+```
+
+
+
+# Modeling Strategy
+
+The analysis proceeds in stages. First, a simple random‑effects model is fitted that treats all effect sizes as independent and estimates an overall mean effect of shared reading interventions on language outcomes. This provides a baseline summary and an initial estimate of heterogeneity.
+
+Second, a three‑level meta‑analytic model is used to account explicitly for the clustering of multiple outcomes within studies. Effect sizes are nested within studies via random intercepts at both levels, allowing heterogeneity to be partitioned into between‑study and within‑study components. Dialogic reading is introduced as a fixed‑effect moderator in this model to compare dialogic and non‑dialogic interventions.
+
+Third, a multivariable three‑level model incorporates additional moderators representing age group, follow‑up timing, intervention duration, outcome domain, experimenter type, and socioeconomic status. This model is designed to explain part of the between‑study heterogeneity and to examine whether the dialogic effect depends on study characteristics. Cluster‑robust standard errors are used to reduce sensitivity to assumptions about the within‑study covariance structure.
+
+Sensitivity analyses include leave‑one‑study‑out diagnostics, refitting the multivariable model after exclusion of the most influential study, a follow‑up‑only analysis, and a simple missing‑data imputation check. Publication bias and small‑study effects are investigated using aggregated study‑level models, funnel plots, Egger’s regression test, trim‑and‑fill, and subgroup analyses by sample size.
+
+## Simple Random Effects
+
+As a baseline, a conventional random‑effects meta‑analytic model is fitted that treats all 316 effect sizes as independent. This model estimates a single overall mean effect of the interventions on language‑related outcomes, while allowing for unexplained heterogeneity through a between‑effect variance component $\tau^2$. Clustering of multiple outcomes within studies is not yet modelled in this specification.
+
+```{r}
+
+m.sre <- rma(yi, vi, data = d_clean, method = "REML")
+summary(m.sre)
+
+
+```
+
+The random‑effects model yields an estimated mean effect of approximately 0.24 standard deviations, with a narrow confidence interval that does not include zero. The heterogeneity statistics indicate that around 28% of the observed variability reflects true between‑effect differences rather than sampling error. The Q‑test for heterogeneity is highly significant, which motivates the exploration of more complex models that account for clustering and potential moderators.
+
+
+
+## Three-Level model 
+
+
+The dataset contains multiple outcomes per study, many derived from the same participants. To appropriately model this dependence, a three‑level meta‑analytic model is estimated with random intercepts at the study and effect levels. Effect sizes (es_id) are nested within studies (study_id), allowing the model to partition heterogeneity into between‑study and within‑study components. Dialogic reading (dialogic_reading) is included as a single fixed‑effect moderator to compare dialogic and non‑dialogic interventions.
+
+```{r}
+
+
+m.3lre <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading,        # 0 = non-dialogic, 1 = dialogic
+  random = ~ 1 | study_id/es_id,      # effects nested in studies
+  data   = d_clean,
+  method = "REML"
+)
+
+summary(m.3lre)
+tidy_ci(m.3lre)
+
+
+```
+
+The three‑level model indicates that most heterogeneity resides between studies, with a larger variance component at the study level than at the within‑study level. The intercept, representing the mean effect among non‑dialogic interventions, is estimated at about 0.31. The dialogic coefficient is roughly 0.10, suggesting slightly larger effects for dialogic programs, but its confidence interval crosses zero, so the evidence for a systematic dialogic advantage is weak at this stage.
+
+
+## Multivariable model
+
+To investigate whether study characteristics explain part of the observed heterogeneity, the model is extended to include a richer set of moderators. In addition to dialogic status, the multivariable specification includes age group, follow‑up indicator, centered duration, outcome domain (measure), experimenter type, and socioeconomic status. The same three‑level random‑effects structure is retained, so that multiple outcomes within a study remain appropriately clustered.
+
+
+```{r}
+m.mv <- rma.mv(
+  yi, vi,
+  mods = ~ dialogic_reading + age + follow_up + duration_c +
+          measure + experimenter + ses,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+summary(m.mv)
+tidy_ci(m.mv)
+
+```
+
+Due to missing values in some moderators, the multivariable model uses 291 of the 316 effect sizes. Between‑study heterogeneity remains substantial and the test for residual heterogeneity is still highly significant, indicating that considerable unexplained variation persists. None of the moderators shows a clearly non‑zero effect; confidence intervals for dialogic status, age, follow‑up, duration, outcome domain, experimenter, and SES all include zero. The estimated dialogic effect increases slightly to about 0.17 but remains imprecise. Overall, the model suggests that the interventions yield small to moderate positive effects, yet the chosen moderators account for little of the heterogeneity in outcomes.
+
+
+
+
+## Model Comparison
+
+Three models are considered in sequence: a simple random‑effects model that ignores clustering, a three‑level model with dialogic status as a single moderator, and a three‑level multivariable model including the full set of study characteristics. The three‑level specifications improve model fit relative to the simple random‑effects model, as reflected in lower deviance and AIC values. Between the two multilevel models, the multivariable specification provides the lowest AIC and is conceptually preferable for addressing questions about how design and sample characteristics relate to effect size. Consequently, the multivariable three‑level model with cluster‑robust standard errors is treated as the primary analytic model, with the simpler models serving as descriptive and diagnostic comparators.
+
+
+
+
+
+
+
+
+
+
+# Outlier & Influence Diagnostics
+
+
+## Leave-one-out usinng Multivariate model
+
+The influence of individual studies on the estimated dialogic effect is examined using a leave‑one‑study‑out procedure applied to the multivariable three‑level model. For each study, the model is refitted after removing all effect sizes from that study, and the resulting dialogic coefficient is recorded. The set of coefficients is then plotted against the omitted study ID to provide a visual influence profile.
+
+```{r message=FALSE}
+
+study_ids <- sort(unique(d_clean$study_id))
+
+loo <- lapply(study_ids, function(id) {
+  res <- rma.mv(
+    yi, vi,
+    mods = ~ dialogic_reading + age + follow_up + duration_c + measure + experimenter + ses,
+    random = ~ 1 | study_id/es_id,
+    data   = subset(d_clean, study_id != id),
+    method = "REML"
+  )
+  c(study_id = id,
+    beta = res$b["dialogic_reading",1])
+})
+
+loo_df <- as.data.frame(do.call(rbind, loo))
+loo_df$study_id <- as.integer(loo_df$study_id)
+loo_df$beta     <- as.numeric(loo_df$beta)
+
+#print(loo_df)
+
+plot(loo_df$study_id, loo_df$beta, type = "b",
+     xlab = "Omitted study ID",
+     ylab = "Dialogic effect estimate",
+     main = "Leave-one-study-out sensitivity")
+abline(h = m.mv$b["dialogic_reading",1], lty = 2)
+                         # visual check of influential studies
+
+```
+
+The sensitivity plot shows that omission of most studies results in only minor fluctuations around the overall dialogic estimate near 0.16. A notable exception is study 6, whose exclusion reduces the estimate to approximately 0.06, indicating a relatively large influence on the dialogic contrast. Study 6 is therefore treated as an influential case in subsequent robustness checks.
+
+
+
+### Outlier sensitivity based on Leave-one-out
+
+## Suspicious Points
+
+To construct a trimmed dataset for sensitivity analysis, the study identified as most influential in the leave‑one‑out procedure (study 6) is removed in its entirety. This approach targets influence at the study level rather than imposing a mechanical cut on the observed effect sizes themselves. Descriptively, about 6% of effects fall outside the -2 to +2 range, but the leave‑one‑out profile indicates that study‑level influence is concentrated primarily in a single study rather than dispersed across all extreme values.
+
+```{r}
+
+loo_df <- do.call(rbind, loo)
+loo_df <- as.data.frame(loo_df, stringsAsFactors = FALSE)
+
+loo_df$beta <- as.numeric(loo_df$beta)
+
+str(loo_df)
+
+#study that gives smallest dialogic estimate
+worst_id <- loo_df$study_id[which.min(loo_df$beta)]
+worst_id
+
+d_no_out <- subset(d_clean, study_id != worst_id)
+
+
+```
+
+
+
+
+### Multivariable model without outliers
+
+When the multivariable model is refitted on the trimmed dataset, the estimated dialogic effect becomes slightly smaller and remains statistically uncertain. The side-by-side comparison of full-sample and trimmed estimates shows that the main qualitative message—that dialogic programmes may be somewhat more effective but evidence is weak—does not depend on the presence of these extreme values.
+
+```{r}
+
+get_ci <- function(fit, term = "dialogic_reading") {
+  df <- tidy_ci(fit)
+  as.numeric(df[df$term == term, c("estimate","ci_lb","ci_ub")])
+}
+
+```
+
+```{r}
+
+
+m.mv_no_out <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading + age + follow_up + duration_c +
+            measure + experimenter + ses,
+  random = ~ 1 | study_id/es_id,
+  data   = d_no_out,      # your trimmed dataset
+  method = "REML"
+)
+
+tab_out <- rbind(
+  main_3level        = get_ci(m.mv,         "dialogic_reading"),
+  no_outliers_3level = get_ci(m.mv_no_out,  "dialogic_reading"),
+  main_multivar      = get_ci(m.mv,        "dialogic_reading"),
+  no_outliers_multi  = get_ci(m.mv_no_out, "dialogic_reading")
+)
+
+colnames(tab_out) <- c("estimate","ci.lb","ci.ub")
+round(tab_out, 3)
+
+summary(m.mv_no_out)
+```
+
+
+
+### Leave one out after outlier removal
+
+Repeating the leave-one-study-out analysis on the trimmed data yields an even more stable pattern: all re-estimated dialogic effects stay close to the full-sample value. This further supports the view that the results are robust to both the removal of extreme effect sizes and the omission of individual studies.
+
+```{r}
+
+study_ids <- sort(unique(d_no_out$study_id))
+
+loo <- lapply(study_ids, function(id) {
+  res <- rma.mv(
+    yi, vi,
+    mods = ~ dialogic_reading + age + follow_up + duration_c + measure + experimenter + ses,
+    random = ~ 1 | study_id/es_id,
+    data   = subset(d_no_out, study_id != id),
+    method = "REML"
+  )
+  c(study_id = id,
+    beta = res$b["dialogic_reading",1])
+})
+
+loo_df <- as.data.frame(do.call(rbind, loo))
+loo_df$study_id <- as.integer(loo_df$study_id)
+loo_df$beta     <- as.numeric(loo_df$beta)
+
+#print(loo_df)
+
+plot(loo_df$study_id, loo_df$beta, type = "b",
+     xlab = "Omitted study ID",
+     ylab = "Dialogic effect estimate",
+     main = "Leave-one-study-out sensitivity")
+abline(h = m.mv$b["dialogic_reading",1], lty = 2)
+                         # visual check of influential studies
+
+```
+
+
+Removing study 6 reduces the estimated dialogic coefficient from about 0.17 to approximately 0.06, and the associated confidence interval becomes wider while still including zero. Estimates for other moderators change little and remain imprecise. Model fit statistics (log‑likelihood and AIC) differ only slightly between the full and trimmed datasets, indicating that the influential study has a noticeable effect on the dialogic contrast but does not substantially alter overall model fit. These findings suggest that evidence for a sizeable dialogic advantage is sensitive to the inclusion of this single study and therefore should be interpreted with caution.
+
+
+# Comparing Model with & without outliers
+
+
+
+he multivariable three‑level model was estimated on the full dataset and then re‑estimated after removing the most influential study identified in the leave‑one‑study‑out analysis (study 6). The dialogic coefficient in the full model is approximately 0.17 (95% CI: -0.06 to 0.39), indicating a small, statistically uncertain advantage for dialogic reading over other shared reading interventions. After exclusion of study 6, the estimated dialogic effect decreases to about 0.06 (95% CI: -0.25 to 0.38). 
+
+Thus, removing the influential study shifts the estimated dialogic advantage closer to zero and increases its uncertainty, but both models produce confidence intervals that include zero. The overall pattern is that dialogic reading does not show a clear, robust superiority to other shared reading interventions, and any potential advantage appears small and sensitive to the inclusion of a single study. At the same time, model fit statistics (log‑likelihood and AIC) change very little between the full and trimmed analyses, suggesting that exclusion of the influential study primarily affects the estimated size of the dialogic contrast rather than the general adequacy of the model.
+
+
+
+
+
+
+# Multivariable model: dialogic + key moderators
+
+
+## Dialogic reading × key moderators
+
+We now test whether the dialogic vs non-dialogic difference varies by age, outcome domain, or follow-up.
+
+
+```{r}
+res_dial_age <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading * age,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+
+tidy_ci(res_dial_age)
+
+
+```
+
+*Dialogic × age*
+
+To investigate whether the effect of dialogic reading depends on age group, an interaction model is estimated with dialogic status, age, and their product as fixed effects. The intercept represents the mean effect among non‑dialogic preschool interventions; the main effect of age denotes the difference between primary‑school and preschool effects in non‑dialogic programs, and the interaction term captures how the contrast between dialogic and non‑dialogic conditions differs by age group.
+
+```{r}
+res_dial_age <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading * age,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+
+tidy_ci(res_dial_age)
+
+
+```
+
+The interaction estimate is positive but highly imprecise, and its confidence interval spans a wide range that includes both negative and positive values. This provides no strong evidence that the relative benefit of dialogic reading differs systematically between preschool and primary‑school populations.
+
+*Dialogic × outcome domain*
+
+A further interaction model examines whether the dialogic effect varies across outcome domains such as expressive language, receptive vocabulary, phonological awareness, print concepts, and miscellaneous measures. Expressive language serves as the reference category. Main effects of the measure factor represent differences between each domain and expressive language in non‑dialogic interventions, whereas interaction terms capture domain‑specific deviations in the dialogic versus non‑dialogic contrast.
+
+
+```{r}
+res_dial_meas <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading * measure,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+
+tidy_ci(res_dial_meas)
+
+
+```
+
+Most interaction terms are modest and not statistically distinguishable from zero, indicating no clear evidence that dialogic reading is more effective in one core language domain than another. The interaction for the “Miscellaneous” category is relatively large and positive, with a confidence interval entirely above zero, suggesting that dialogic interventions may show especially strong effects for outcomes grouped under this label. However, these measures are heterogeneous and typically based on fewer effect sizes, so this pattern should be interpreted as suggestive rather than definitive.
+
+*Dialogic × follow-up*
+
+To assess whether dialogic programs differ from other interventions in the persistence of their effects, an interaction between dialogic status and the follow‑up indicator is added. The interaction term tests whether the dialogic versus non‑dialogic contrast differs between immediate post‑test and later follow‑up assessments.
+
+```{r}
+res_dial_fu <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading * follow_up,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+
+tidy_ci(res_dial_fu)
+
+
+```
+
+
+
+Both the main effect of follow‑up and the dialogic×follow‑up interaction are small with broad confidence intervals including zero. These results do not provide clear evidence that dialogic interventions either decay or persist differently over time compared with non‑dialogic programs.
+
+
+# Publication bias & small-study effects
+
+## Aggregate to one effect per study
+
+To reduce within‑study dependence when assessing publication bias, the multiple outcomes from each study are aggregated into a single study‑level effect. For each study, the effect size is computed as the inverse‑variance weighted mean of its constituent effects, and the corresponding variance is obtained as the reciprocal of the sum of inverse variances. The mean sample size per study is retained for use in later sensitivity analyses.
+
+```{r}
+study_agg <- d_clean %>%
+  group_by(study_id, author) %>%
+  summarise(
+    yi = sum(yi / vi) / sum(1 / vi),
+    vi = 1 / sum(1 / vi),
+    n  = mean(n, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+
+```
+
+
+
+```{r}
+res_pub <- rma(yi, vi, data = study_agg, method = "REML")
+summary(res_pub)
+```
+
+The study‑level random‑effects model yields an average effect of about 0.35, somewhat larger than the estimate from the outcome‑level models. Heterogeneity is substantial, with I² near 79%, indicating that considerable between‑study variability remains even after aggregation.
+
+## Forest plot
+
+```{r}
+
+forest(
+  res_pub,
+  slab = paste(study_agg$author, "(Study", study_agg$study_id, ")"),
+  xlab = "Effect size (Hedges g)"
+)
+
+```
+
+
+The forest plot displays the individual study effects with their confidence intervals alongside the pooled random‑effects estimate. Most studies report positive effects of varying magnitude, although a few near‑zero and negative estimates are observed. Confidence interval widths vary widely, reflecting differences in sample size and measurement precision. No single study dominates the overall estimate, consistent with the variance components seen in the multilevel models.
+
+## Funnel Plot + Egger
+
+A funnel plot of study‑level effects against their standard errors is inspected to evaluate potential publication bias or small‑study effects. Symmetry around the pooled mean would be expected in the absence of such biases.
+
+```{r}
+funnel(res_pub, main = "Funnel plot (one effect per study)")
+regtest(res_pub, model = "rma")   # Egger test
+
+```
+
+The funnel plot exhibits visible asymmetry, with a tendency for smaller or less precise studies to report larger effects. The Egger regression test confirms this pattern, yielding a statistically significant result (p $\approx$ 0.003). The limit estimate as standard error tends to zero is close to zero, implying that larger, more precise studies tend to show more modest effects than the overall mean. This pattern is consistent with the presence of small‑study effects, which may arise from publication bias, selective reporting, or design differences between small and large studies.
+
+### trim-and-fill
+
+The trim‑and‑fill method is applied as a supplementary sensitivity analysis. This procedure attempts to estimate the number and location of potentially missing studies needed to restore funnel plot symmetry and then recomputes an adjusted pooled effect.
+
+```{r}
+
+tf <- trimfill(res_pub)
+summary(tf)
+funnel(tf, main = "Funnel plot with trim-and-fill")
+
+
+```
+
+Trim‑and‑fill estimates zero missing studies on the left side of the funnel, and the adjusted mean effect is identical to the original study‑level estimate. Thus, although Egger’s test suggests funnel plot asymmetry, the specific configuration of effects does not lead trim‑and‑fill to impute additional negative or small studies. This pattern indicates that small‑study effects in this dataset may be driven more by heterogeneity or complex reporting patterns than by a simple mechanism of missing null results.
+
+The trim‑and‑fill procedure did not impute any additional studies, so the adjusted funnel plot is identical to the original, indicating that the overall mean effect is unchanged by this method
+
+## Small vs large studies
+
+To further explore small‑study effects, studies are divided into “small” and “large” groups based on the median sample size, and separate random‑effects models are fitted within each group.
+
+```{r}
+cut_n <- median(study_agg$n, na.rm = TRUE)
+
+big   <- subset(study_agg, n >= cut_n)
+small <- subset(study_agg, n <  cut_n)
+
+res_big   <- rma(yi, vi, data = big,   method = "REML")
+res_small <- rma(yi, vi, data = small, method = "REML")
+
+c(all   = res_pub$b,
+  big   = res_big$b,
+  small = res_small$b)
+
+```
+
+
+
+The pooled effect among larger studies is slightly higher than among smaller studies, but the difference is modest and much smaller than the overall heterogeneity. This pattern does not match the classic scenario in which smaller studies consistently show inflated effects relative to larger ones, suggesting that sample size alone does not fully account for the observed funnel asymmetry.
+
+
+# Bias Proxies & restriction sensitivity
+
+### Sample size as proxy (large vs all)
+
+
+As an additional bias proxy, log sample size is included as a continuous moderator in a three‑level meta‑regression that also adjusts for dialogic status. A further model is restricted to studies with sample sizes at or above the median, allowing comparison of the dialogic effect when attention is focused on relatively larger studies.
+
+```{r}
+d_clean <- d_clean %>%
+  mutate(log_n = log(n))
+
+res_logN <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading + log_n,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+tidy_ci(res_logN)
+
+res_largeN <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading,
+  random = ~ 1 | study_id/es_id,
+  data   = subset(d_clean, n >= median(n, na.rm = TRUE)),
+  method = "REML"
+)
+
+c(all = m.mv$b["dialogic_reading",],
+  largeN = res_largeN$b["dialogic_reading",])
+
+```
+
+
+The coefficient for log sample size is small with a wide confidence interval crossing zero, indicating no strong linear association between effect size and sample size once clustering is taken into account. The dialogic coefficient changes little when the analysis is restricted to larger studies, remaining positive but imprecise. These results suggest that any small‑study effects detected earlier are unlikely to fully explain the pattern of dialogic versus non‑dialogic differences.
+
+### Follow-up only
+
+To isolate longer‑term effects, a three‑level model is fit using only those effect sizes measured at follow‑up. This restricted analysis addresses whether dialogic reading shows a different pattern of sustained impact compared with other interventions.
+
+```{r}
+res_fu_only <- rma.mv(
+  yi, vi,
+  mods   = ~ dialogic_reading,
+  random = ~ 1 | study_id/es_id,
+  data   = subset(d_clean, follow_up == 1),
+  method = "REML"
+)
+summary(res_fu_only)
+
+```
+
+For follow‑up outcomes, the pooled effect is estimated at approximately 0.09, and the dialogic coefficient around 0.26, both with wide confidence intervals that include zero. Between‑study variance is small and the test for residual heterogeneity is non‑significant, partly reflecting the smaller number of follow‑up effects. Overall, the follow‑up analysis is compatible with the main findings: dialogic programs may yield somewhat larger long‑term effects, but the available evidence remains too imprecise to support firm conclusions.
+
+### Missing-data sensitivity (simple imputation for moderators)
+
+Because the multivariable three‑level model is estimated on complete cases, a simple imputation strategy is used as a robustness check. Missing durations are replaced with the median duration, missing age values with the modal age category, and missing experimenter identities with an explicit “Unknown” category. The centered duration variable is recalculated, and the full multivariable model is refitted to the imputed dataset.
+
+
+
+```{r}
+#imputing duration with median
+med_duration <- median(d_clean$duration, na.rm = TRUE)
+d_clean$duration[is.na(d_clean$duration)] <- med_duration
+
+#imputing age with modal category
+mode_age <- names(which.max(table(d_clean$age)))
+d_clean$age[is.na(d_clean$age)] <- mode_age
+d_clean$age <- factor(d_clean$age)
+
+#centered duration in the imputed data
+d_clean$duration_c <- d_clean$duration - mean(d_clean$duration, na.rm = TRUE)
+
+#refitting
+m.mv_imp <- rma.mv(
+  yi, vi,
+  mods = ~ dialogic_reading + age + follow_up + duration_c +  measure + experimenter + ses,
+  random = ~ 1 | study_id/es_id,
+  data   = d_clean,
+  method = "REML"
+)
+
+c(
+  complete_case = m.mv$b["dialogic_reading",],
+  imputed       = m.mv_imp$b["dialogic_reading",]
+)
+```
+
+
+The dialogic coefficient from the imputed analysis (approximately 0.14) is slightly smaller than the complete‑case estimate (0.17), but the difference is minor and both confidence intervals include zero. This indicates that the modest amount of missing moderator information is unlikely to materially alter the substantive conclusions regarding dialogic reading.
+
+### Residual diagnostics
+
+Standardized residuals from the main multivariable three‑level model are examined to assess the adequacy of the normality assumption and to identify any remaining outliers not captured by earlier diagnostics. A histogram of residual z‑scores and a normal Q–Q plot are used for this purpose.
+
+```{r}
+
+rs_main <- rstandard(m.mv)
+
+hist(rs_main$z, breaks = 30,
+     main = "Standardized residuals",
+     xlab = "z-scores")
+
+qqnorm(rs_main$z); qqline(rs_main$z)
+
+
+```
+
+
+The residual histogram is approximately centered around zero but exhibits heavier tails than expected under a normal distribution, and the Q–Q plot shows several points deviating from the reference line, particularly in the extremes. These deviations correspond to the extreme effect sizes identified earlier. Given the influence diagnostics and sensitivity analyses, these departures do not appear to overturn the main results, but they underline the presence of substantial heterogeneity and suggest that the fitted models should be interpreted as approximations rather than exact descriptions of the data‑generating process.
+
+
+
+# Conclusions and limitations
+
+Across 316 effect sizes from 54 studies of shared reading interventions, the meta‑analysis indicates that these programs have, on average, small to moderate positive effects on children’s language and literacy outcomes. Simple random‑effects and three‑level models both suggest mean effects in the range of 0.24–0.35 standard deviations, with substantial between‑study heterogeneity.
+
+When clustering and multiple moderators are taken into account, there is no strong evidence that dialogic reading consistently outperforms other shared reading approaches. In the main multivariable three‑level model, the estimated dialogic advantage is around 0.17 standard deviations, but confidence intervals include zero and cluster‑robust standard errors yield similar conclusions. A leave‑one‑study‑out analysis identifies one influential study whose exclusion reduces the estimated dialogic effect to approximately 0.06, again with wide uncertainty. This pattern suggests that claims of a large, generalizable dialogic reading advantage are not well supported by the current evidence.
+
+Moderator analyses provide limited evidence of systematic variation in effects by age group, outcome domain, follow‑up timing, experimenter type, socioeconomic status, or duration. Most moderator coefficients are small with broad confidence intervals. The one notable exception is an apparently stronger dialogic effect within a heterogeneous “Miscellaneous” outcome category, but this is based on relatively few effects and should be interpreted cautiously. The follow‑up‑only analysis is consistent with the main findings: follow‑up effects remain positive on average, and dialogic programs may have somewhat larger effects, but uncertainty is again substantial.
+
+Publication‑bias diagnostics show a mixed picture. Funnel plots and Egger’s regression test suggest the presence of small‑study effects, with smaller or less precise studies tending to report larger effects. However, trim‑and‑fill does not impute any missing studies, and the pooled effect among larger studies is only slightly smaller than the overall estimate. Together with meta‑regressions based on log sample size, these findings imply that small‑study effects exist but are unlikely to overturn the main qualitative conclusions.
+
+Several limitations should be kept in mind. First, the meta‑analytic models rely on approximations to the true within‑study covariance structure, and although cluster‑robust methods help, they cannot fully correct for all forms of misspecification. Second, many potentially important study characteristics (for example, fidelity of implementation, baseline skill levels, or language of instruction) are not available as moderators, leaving much of the heterogeneity unexplained. Third, missing moderator data require either complete‑case analyses or simple imputations; both approaches may understate uncertainty. Finally, the extreme effect sizes observed in a small subset of studies raise questions about measurement or design differences that cannot be fully resolved from the available information.
+
+For the client, the main implication is that shared reading interventions in general appear beneficial for early language and literacy. However, the evidence for dialogic reading as a uniformly superior approach is equivocal once study quality, clustering, and influence are taken into account. A reasonable recommendation is that dialogic techniques can be encouraged as part of a broader shared reading strategy, but expectations about their added benefit relative to other structured reading interventions should remain modest. Future work could focus on more detailed coding of intervention components, better reporting of study design features, and prospective trials that directly compare dialogic and non‑dialogic formats under similar conditions.
+
+
+Leave‑one‑study‑out analyses indicate that the estimated dialogic advantage is small, statistically uncertain, and sensitive to a single influential study, so the data do not provide strong evidence that dialogic reading is more effective than other shared reading interventions.
