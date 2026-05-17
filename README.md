@@ -1,4 +1,5 @@
 # Meta-Analysis of Dialogic Reading Interventions in Early Childhood
+ - project worked on & completed in Dec 2025.
 
 A three-level meta-analytic regression examining whether dialogic reading interventions produce larger improvements in children's language and literacy outcomes than conventional shared reading approaches.
 
